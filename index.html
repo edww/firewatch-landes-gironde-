@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Tableau de bord citoyen des détections satellitaires de feux dans les Landes et en Gironde." />
+  <title>Firewatch Landes & Gironde</title>
+  <link rel="preconnect" href="https://unpkg.com" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">SURVEILLANCE SATELLITAIRE</p>
+      <h1>Firewatch Landes & Gironde</h1>
+    </div>
+    <div id="status" class="status status-idle">En attente</div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel warning">
+        <strong>Outil informatif uniquement</strong>
+        <p>Les points FIRMS ne sont ni un périmètre de feu ni une confirmation au sol. En cas de danger, suivez les autorités et appelez le 112.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Données NASA FIRMS</h2>
+        <label for="mapKey">Clé MAP_KEY</label>
+        <input id="mapKey" type="password" autocomplete="off" placeholder="Votre clé FIRMS" />
+        <label for="source">Satellite</label>
+        <select id="source">
+          <option value="VIIRS_NOAA21_NRT">VIIRS NOAA-21</option>
+          <option value="VIIRS_NOAA20_NRT">VIIRS NOAA-20</option>
+          <option value="VIIRS_SNPP_NRT">VIIRS S-NPP</option>
+          <option value="MODIS_NRT">MODIS</option>
+        </select>
+        <label for="days">Période</label>
+        <select id="days">
+          <option value="1">24 dernières heures</option>
+          <option value="2">48 dernières heures</option>
+          <option value="3">3 derniers jours</option>
+        </select>
+        <button id="loadBtn" type="button">Charger les détections</button>
+        <p class="hint">La clé reste dans votre navigateur et n’est pas enregistrée dans le dépôt.</p>
+      </section>
+
+      <section class="metrics">
+        <article class="metric"><span>Détections</span><strong id="count">—</strong></article>
+        <article class="metric"><span>Zones regroupées</span><strong id="clusters">—</strong></article>
+        <article class="metric"><span>FRP totale</span><strong id="frp">—</strong></article>
+        <article class="metric"><span>Plus proche de Navarrosse</span><strong id="nearest">—</strong></article>
+      </section>
+
+      <section class="panel">
+        <h2>Vent régional</h2>
+        <div class="wind-line"><span id="windArrow" class="wind-arrow">↑</span><strong id="wind">Chargement…</strong></div>
+        <p id="windTime" class="hint"></p>
+      </section>
+
+      <section class="panel legend">
+        <h2>Légende</h2>
+        <p><i class="dot recent"></i> moins de 6 h</p>
+        <p><i class="dot today"></i> 6 à 24 h</p>
+        <p><i class="dot old"></i> plus de 24 h</p>
+        <p><i class="dot home"></i> Navarrosse</p>
+      </section>
+    </aside>
+
+    <section class="map-wrap">
+      <div id="map" aria-label="Carte des détections satellitaires"></div>
+      <div class="map-caption">Zone couverte : Landes et Gironde · actualisation manuelle</div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
